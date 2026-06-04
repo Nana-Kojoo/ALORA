@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>ALORA — Coming Soon | Ghanaian Streetwear</title>
+    <meta name="description" content="ALORA: The next generation of premium Ghanaian youth streetwear. Enter the movement. Early access available.">
+    <meta name="keywords" content="ALORA, Ghana streetwear, youth culture, premium fashion, Accra, coming soon">
+    <meta name="author" content="ALORA">
+    <meta property="og:title" content="ALORA — Coming Soon">
+    <meta property="og:description" content="Define the future. ALORA launches soon. Join the waitlist.">
+    <meta name="theme-color" content="#0A0A0A">
+    
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <!-- GSAP & Lenis Smooth Scroll -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: #FCFAF7;
+            font-family: 'Inter', sans-serif;
+            color: #111111;
+            overflow-x: hidden;
+            font-weight: 400;
+            line-height: 1.4;
+        }
+
+        /* Grain texture overlay */
+        .grain-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 100;
+            opacity: 0.035;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='1' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+            background-repeat: repeat;
+            mix-blend-mode: multiply;
+        }
+
+        /* Custom cursor (desktop only) */
+        @media (min-width: 1024px) {
+            .custom-cursor {
+                position: fixed;
+                width: 8px;
+                height: 8px;
+                background: #C8682A;
+                border-radius: 50%;
+                pointer-events: none;
+                z-index: 9999;
+                transition: transform 0.2s ease;
+                transform: translate(-50%, -50%);
+                mix-blend-mode: difference;
+            }
+            .custom-cursor.hover {
+                transform: translate(-50%, -50%) scale(4);
+                background: #ffffff;
+                opacity: 0.6;
+            }
+        }
+
+        /* Typography */
+        h1, h2, h3, .display-font {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 500;
+            letter-spacing: -0.02em;
+        }
+
+        .hero-statement {
+            font-size: clamp(3.5rem, 12vw, 8rem);
+            font-weight: 600;
+            line-height: 0.95;
+            text-transform: uppercase;
+            letter-spacing: -0.03em;
+            color: #0A0A0A;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 500;
+            letter-spacing: -0.02em;
+            margin-bottom: 2rem;
+        }
+
+        /* Layout & containers */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            padding: 5rem 0;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        /* Magnetic & interactive buttons */
+        .magnetic-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: #111;
+            color: #FCFAF7;
+            padding: 1rem 2rem;
+            border-radius: 0px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            transition: background 0.3s ease;
+            cursor: pointer;
+            border: none;
+            font-family: 'Inter', sans-serif;
+            position: relative;
+            z-index: 2;
+            will-change: transform;
+        }
+
+        .magnetic-btn:hover {
+            background: #C8682A;
+            color: #111;
+        }
+
+        /* Hero section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 3rem 0 4rem;
+            position: relative;
+        }
+
+        .hero-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            margin-top: 3rem;
+        }
+
+        .interactive-text {
+            transition: transform 0.2s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            will-change: transform;
+            cursor: default;
+        }
+
+        .countdown-grid {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            margin: 2rem 0;
+        }
+
+        .countdown-item {
+            background: rgba(0,0,0,0.02);
+            backdrop-filter: blur(2px);
+            padding: 0.75rem 1.8rem;
+            border: 1px solid rgba(0,0,0,0.08);
+            min-width: 100px;
+            text-align: center;
+        }
+
+        .countdown-number {
+            font-size: 3rem;
+            font-weight: 600;
+            font-family: 'Space Grotesk', monospace;
+            line-height: 1;
+            color: #C8682A;
+        }
+
+        .countdown-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-weight: 500;
+        }
+
+        /* email capture */
+        .email-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1.5rem 0;
+            max-width: 500px;
+        }
+        .email-group input {
+            flex: 1;
+            padding: 1rem 1.2rem;
+            background: #fff;
+            border: 1px solid rgba(0,0,0,0.15);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+        .email-group input:focus {
+            outline: none;
+            border-color: #C8682A;
+        }
+        .social-links {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+        .social-links a {
+            color: #111;
+            font-size: 1.4rem;
+            transition: color 0.2s;
+        }
+        .social-links a:hover {
+            color: #C8682A;
+        }
+
+        /* Manifesto, cards */
+        .manifesto-text {
+            max-width: 800px;
+            font-size: 1.6rem;
+            line-height: 1.3;
+            font-weight: 450;
+            font-family: 'Space Grotesk', sans-serif;
+            letter-spacing: -0.01em;
+        }
+        .manifesto-detail {
+            margin-top: 2rem;
+            font-size: 1rem;
+            color: #444;
+            max-width: 550px;
+        }
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2.5rem;
+            margin-top: 2rem;
+        }
+        .collab-card, .mag-card {
+            background: #fff;
+            border: 1px solid #eaeaea;
+            padding: 2rem 1.5rem;
+            transition: transform 0.3s ease, box-shadow 0.3s;
+        }
+        .collab-card:hover, .mag-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 30px -15px rgba(0,0,0,0.05);
+        }
+        .card-label {
+            font-size: 0.7rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: #C8682A;
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+        .card-title {
+            font-size: 1.6rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+        .coming-badge {
+            background: #f0efeb;
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            font-size: 0.7rem;
+            font-weight: 500;
+        }
+
+        /* early access section */
+        .early-access {
+            background: #111111;
+            color: #FCFAF7;
+            text-align: center;
+            border-bottom: none;
+        }
+        .early-access .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .early-access .email-group {
+            justify-content: center;
+            max-width: 550px;
+            width: 100%;
+        }
+        .early-access input {
+            background: rgba(255,255,255,0.08);
+            border-color: rgba(255,255,255,0.2);
+            color: white;
+        }
+        .early-access input::placeholder {
+            color: #aaa;
+        }
+        .early-access .magnetic-btn {
+            background: #FCFAF7;
+            color: #111;
+        }
+        .early-access .magnetic-btn:hover {
+            background: #C8682A;
+            color: #111;
+        }
+
+        /* community stats */
+        .community-stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+        .stat {
+            text-align: center;
+        }
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 600;
+            font-family: 'Space Grotesk';
+        }
+
+        /* footer */
+        footer {
+            padding: 3rem 0;
+            font-size: 0.8rem;
+            color: #444;
+            text-align: center;
+            border-top: 1px solid #ececec;
+        }
+
+        /* animations */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        /* responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 1.5rem;
+            }
+            section {
+                padding: 3rem 0;
+            }
+            .countdown-item {
+                min-width: 70px;
+                padding: 0.5rem 1rem;
+            }
+            .countdown-number {
+                font-size: 2rem;
+            }
+            .hero-statement {
+                line-height: 1.05;
+            }
+            .manifesto-text {
+                font-size: 1.3rem;
+            }
+        }
+
+        /* extra premium touches */
+        hr {
+            margin: 1rem 0;
+            border: 0;
+            height: 1px;
+            background: rgba(0,0,0,0.05);
+        }
+        .accent-text {
+            color: #C8682A;
+        }
+        button {
+            background: none;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="grain-overlay"></div>
+<div class="custom-cursor" id="customCursor"></div>
+
+<main>
+    <!-- HERO SECTION -->
+    <section class="hero" id="hero">
+        <div class="container" style="height: 100%; display: flex; flex-direction: column; justify-content: space-between;">
+            <div style="display: flex; justify-content: flex-end; padding: 1rem 0;">
+                <div class="social-links" style="gap: 1.2rem;">
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                    <a href="#" aria-label="Spotify"><i class="fab fa-spotify"></i></a>
+                </div>
+            </div>
+            <div class="hero-content">
+                <div class="interactive-text" id="heroInteractiveText">
+                    <div class="hero-statement">
+                        UNBOUND.<br>
+                        UNRULY.<br>
+                        <span class="accent-text">ALORA.</span>
+                    </div>
+                </div>
+                <div style="margin-top: 2rem; max-width: 500px;">
+                    <p style="font-size: 1.1rem; font-weight: 400; letter-spacing: -0.2px; color: #2c2c2c;">The youth will not wait. Ghana's most anticipated streetwear movement. Coming 2026.</p>
+                </div>
+
+                <!-- Countdown Timer -->
+                <div class="countdown-grid" id="countdownTimer">
+                    <div class="countdown-item"><div class="countdown-number" id="days">00</div><div class="countdown-label">DAYS</div></div>
+                    <div class="countdown-item"><div class="countdown-number" id="hours">00</div><div class="countdown-label">HOURS</div></div>
+                    <div class="countdown-item"><div class="countdown-number" id="minutes">00</div><div class="countdown-label">MINUTES</div></div>
+                    <div class="countdown-item"><div class="countdown-number" id="seconds">00</div><div class="countdown-label">SECONDS</div></div>
+                </div>
+
+                <!-- Email Capture -->
+                <div class="email-group" id="heroEmailForm">
+                    <input type="email" id="heroEmailInput" placeholder="EARLY ACCESS EMAIL" aria-label="Email address">
+                    <button class="magnetic-btn" id="heroSubscribeBtn">Reserve access <i class="fas fa-arrow-right"></i></button>
+                </div>
+                <p style="font-size: 0.7rem; letter-spacing: 0.03rem; margin-top: 0.5rem;">First 500 get exclusive launch capsule.</p>
+            </div>
+            <div style="padding: 1rem 0 0;">
+                <span style="font-size: 0.75rem; letter-spacing: 0.2rem;">✦ ACCRA ✦ LAGOS ✦ LONDON ✦</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- BRAND MANIFESTO -->
+    <section>
+        <div class="container">
+            <div class="manifesto-text fade-up">
+                "We are not building a clothing line. We are archiving a generation."
+            </div>
+            <div class="manifesto-detail fade-up">
+                ALORA exists at the crossroads of heritage and futurism — where Ghanaian youth culture meets raw creative confidence. 
+                Handcrafted silhouettes, radical storytelling, and a refusal to be silent. This is not a prelude. This is the first chapter.
+            </div>
+            <hr style="margin-top: 2.5rem; width: 80px;">
+        </div>
+    </section>
+
+    <!-- FEATURED COLLABORATIONS (coming soon) -->
+    <section>
+        <div class="container">
+            <h2 class="section-title fade-up">COLLABORATIONS</h2>
+            <p class="fade-up" style="margin-bottom: 2rem; opacity: 0.7;">In conversation with the continent's most visionary.</p>
+            <div class="card-grid">
+                <div class="collab-card fade-up">
+                    <span class="card-label">/// 01</span>
+                    <div class="card-title">FREE THE YOUTH</div>
+                    <div class="coming-badge">SS26 — COMING SOON</div>
+                    <p style="margin-top: 1rem; font-size: 0.85rem;">A bridge between two radical movements.</p>
+                </div>
+                <div class="collab-card fade-up">
+                    <span class="card-label">/// 02</span>
+                    <div class="card-title">FPG ARCHIVE</div>
+                    <div class="coming-badge">IN PRODUCTION</div>
+                    <p style="margin-top: 1rem; font-size: 0.85rem;">Deconstructing luxury streetwear codes.</p>
+                </div>
+                <div class="collab-card fade-up">
+                    <span class="card-label">/// 03</span>
+                    <div class="card-title">LAGOS STUDIO</div>
+                    <div class="coming-badge">2026 DROP</div>
+                    <p style="margin-top: 1rem; font-size: 0.85rem;">Pan-African craftsmanship, redefined.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAGAZINE FEATURES (coming soon) -->
+    <section>
+        <div class="container">
+            <h2 class="section-title fade-up">PRESS & FEATURES</h2>
+            <div class="card-grid">
+                <div class="mag-card fade-up">
+                    <span class="card-label">FORTHCOMING</span>
+                    <div class="card-title">VOGUE GHANA</div>
+                    <p>"The Future of Accra Streetwear" — Featured Editorial</p>
+                </div>
+                <div class="mag-card fade-up">
+                    <span class="card-label">FORTHCOMING</span>
+                    <div class="card-title">i-D AFRICA</div>
+                    <p>Youthquake: ALORA's Creative Revolution</p>
+                </div>
+                <div class="mag-card fade-up">
+                    <span class="card-label">FORTHCOMING</span>
+                    <div class="card-title">THE FACE</div>
+                    <p>Inside the New Wave of Ghanaian Fashion</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EARLY ACCESS SIGNUP (standalone) -->
+    <section class="early-access">
+        <div class="container">
+            <h2 class="section-title" style="color: #FCFAF7;">JOIN THE CULT</h2>
+            <p style="margin-bottom: 1.5rem; max-width: 600px;">Be the first to witness the launch. Exclusive access, limited archival releases, and cultural moments.</p>
+            <div class="email-group" id="earlyAccessForm">
+                <input type="email" id="earlyEmailInput" placeholder="YOUR EMAIL" aria-label="Join early access">
+                <button class="magnetic-btn" id="earlySubscribeBtn">Secure early entry</button>
+            </div>
+            <div style="margin-top: 2rem; font-size: 0.8rem;">No spam. Only culture.</div>
+        </div>
+    </section>
+
+    <!-- SOCIAL COMMUNITY SECTION -->
+    <section>
+        <div class="container" style="text-align: center;">
+            <h2 class="section-title fade-up">@ALORA.WORLD</h2>
+            <div class="community-stats">
+                <div class="stat fade-up"><div class="stat-number">12K+</div><div>Waiting List</div></div>
+                <div class="stat fade-up"><div class="stat-number">7</div><div>Global Hubs</div></div>
+                <div class="stat fade-up"><div class="stat-number">34K</div><div>Community</div></div>
+            </div>
+            <div class="social-links" style="justify-content: center; margin-top: 2rem;">
+                <a href="#" style="font-size: 1.8rem;"><i class="fab fa-instagram"></i></a>
+                <a href="#" style="font-size: 1.8rem;"><i class="fab fa-x-twitter"></i></a>
+                <a href="#" style="font-size: 1.8rem;"><i class="fab fa-discord"></i></a>
+                <a href="#" style="font-size: 1.8rem;"><i class="fab fa-youtube"></i></a>
+            </div>
+            <p style="margin-top: 2rem; font-style: italic;">Join the conversation. #ALORA</p>
+        </div>
+    </section>
+
+    <!-- LAUNCH COUNTDOWN (secondary) & Footer -->
+    <footer>
+        <div class="container">
+            <div style="font-size: 0.8rem; letter-spacing: 0.1rem;">ALORA — PREMIUM GHANAIAN STREETWEAR</div>
+            <div style="margin: 1rem 0;">© 2026 ALORA. All concepts and rights reserved. Accra, Ghana.</div>
+            <div>hello@alora.africa</div>
+        </div>
+    </footer>
+</main>
+
+<script>
+    // ---------- COUNTDOWN TIMER (Set Launch Date: 15th October 2026 | 18:00 GMT) ----------
+    const launchDate = new Date(2026, 9, 15, 18, 0, 0); // October 15, 2026
+    
+    function updateCountdown() {
+        const now = new Date();
+        const diff = launchDate - now;
+        if (diff <= 0) {
+            document.getElementById('days').innerText = '00';
+            document.getElementById('hours').innerText = '00';
+            document.getElementById('minutes').innerText = '00';
+            document.getElementById('seconds').innerText = '00';
+            return;
+        }
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff % (86400000)) / (3600000));
+        const minutes = Math.floor((diff % 3600000) / 60000);
+        const seconds = Math.floor((diff % 60000) / 1000);
+        document.getElementById('days').innerText = days < 10 ? '0'+days : days;
+        document.getElementById('hours').innerText = hours < 10 ? '0'+hours : hours;
+        document.getElementById('minutes').innerText = minutes < 10 ? '0'+minutes : minutes;
+        document.getElementById('seconds').innerText = seconds < 10 ? '0'+seconds : seconds;
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+    
+    // ---------- EMAIL CAPTURE (LocalStorage Mock) ----------
+    function storeEmail(email, source) {
+        if (!email || !email.includes('@')) {
+            alert('Please enter a valid email address');
+            return false;
+        }
+        let subscribers = JSON.parse(localStorage.getItem('alora_early_access')) || [];
+        if (!subscribers.includes(email)) {
+            subscribers.push(email);
+            localStorage.setItem('alora_early_access', JSON.stringify(subscribers));
+        }
+        alert(`✨ Thank you! You're on the list. We'll contact you before launch.`);
+        return true;
+    }
+    // Hero Subscribe
+    const heroBtn = document.getElementById('heroSubscribeBtn');
+    const heroInput = document.getElementById('heroEmailInput');
+    heroBtn.addEventListener('click', () => {
+        if(storeEmail(heroInput.value, 'hero')) heroInput.value = '';
+    });
+    // Early access section subscribe
+    const earlyBtn = document.getElementById('earlySubscribeBtn');
+    const earlyInput = document.getElementById('earlyEmailInput');
+    earlyBtn.addEventListener('click', () => {
+        if(storeEmail(earlyInput.value, 'early')) earlyInput.value = '';
+    });
+    
+    // ---------- GSAP + SCROLLTRIGGER + LENIS SMOOTH ----------
+    const lenis = new Lenis({
+        duration: 1.2,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        smoothWheel: true,
+    });
+    function raf(time) {
+        lenis.raf(time);
+        requestAnimationFrame(raf);
+    }
+    requestAnimationFrame(raf);
+    
+    gsap.registerPlugin(ScrollTrigger);
+    
+    // Fade-up animations on scroll
+    document.querySelectorAll('.fade-up').forEach(el => {
+        gsap.fromTo(el, 
+            { opacity: 0, y: 35 },
+            { 
+                opacity: 1, y: 0, duration: 1, ease: "power2.out",
+                scrollTrigger: {
+                    trigger: el,
+                    start: "top 85%",
+                    toggleActions: "play none none reverse"
+                }
+            }
+        );
+    });
+    
+    // Parallax effect on hero text on scroll (hero statement subtle move)
+    gsap.to(".hero-statement", {
+        y: 60,
+        ease: "none",
+        scrollTrigger: {
+            trigger: ".hero",
+            start: "top top",
+            end: "bottom top",
+            scrub: 1.2,
+        }
+    });
+    
+    // Brand manifesto special text reveal split (elegant)
+    const manifestoLine = document.querySelector('.manifesto-text');
+    if(manifestoLine) {
+        gsap.fromTo(manifestoLine, 
+            { opacity: 0, clipPath: "polygon(0 0, 0 0, 0 100%, 0% 100%)" },
+            { opacity: 1, clipPath: "polygon(0 0, 100% 0, 100% 100%, 0% 100%)", duration: 1.4, delay: 0.2, scrollTrigger: {
+                trigger: manifestoLine,
+                start: "top 80%",
+            }}
+        );
+    }
+    
+    // Interactive Typography reacting to cursor movement (hero text)
+    const interactiveDiv = document.getElementById('heroInteractiveText');
+    if (interactiveDiv) {
+        document.addEventListener('mousemove', (e) => {
+            const x = (e.clientX / window.innerWidth - 0.5) * 15;
+            const y = (e.clientY / window.innerHeight - 0.5) * 10;
+            gsap.to(interactiveDiv, { duration: 0.6, x: x, y: y, ease: "power2.out", overwrite: true });
+        });
+    }
+    
+    // Magnetic Buttons Logic (all .magnetic-btn)
+    const magneticBtns = document.querySelectorAll('.magnetic-btn');
+    magneticBtns.forEach(btn => {
+        btn.addEventListener('mousemove', function(e) {
+            const rect = this.getBoundingClientRect();
+            const x = e.clientX - rect.left - rect.width/2;
+            const y = e.clientY - rect.top - rect.height/2;
+            gsap.to(this, { duration: 0.3, x: x*0.25, y: y*0.25, ease: "power2.out" });
+        });
+        btn.addEventListener('mouseleave', function() {
+            gsap.to(this, { duration: 0.4, x: 0, y: 0, ease: "elastic.out(1, 0.5)" });
+        });
+    });
+    
+    // Custom Cursor
+    const cursor = document.getElementById('customCursor');
+    if (window.innerWidth >= 1024) {
+        document.addEventListener('mousemove', (e) => {
+            gsap.to(cursor, { duration: 0.12, x: e.clientX, y: e.clientY });
+        });
+        const hoverElements = document.querySelectorAll('a, button, .magnetic-btn, .social-links a, .collab-card, .mag-card');
+        hoverElements.forEach(el => {
+            el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+            el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+        });
+    } else {
+        if(cursor) cursor.style.display = 'none';
+    }
+    
+    // scroll-triggered storytelling: Add a subtle countdown entrance and text reaction
+    gsap.from(".countdown-item", {
+        scrollTrigger: { trigger: ".countdown-grid", start: "top 90%" },
+        opacity: 0,
+        scale: 0.9,
+        duration: 0.7,
+        stagger: 0.1,
+        ease: "back"
+    });
+    
+    // advanced page transitions: lenis + gsap prevents any flash; also hero entrance animation
+    gsap.from(".hero-statement", {
+        opacity: 0,
+        y: 80,
+        duration: 1.5,
+        ease: "power3.out",
+        delay: 0.2
+    });
+    gsap.from(".hero-content p, .countdown-grid, .email-group, .social-links", {
+        opacity: 0,
+        y: 25,
+        duration: 1,
+        stagger: 0.15,
+        delay: 0.5,
+        ease: "power2.out"
+    });
+    
+    // Micro interactions for accent
+    const accentSpans = document.querySelectorAll('.accent-text');
+    accentSpans.forEach(span => {
+        span.addEventListener('mouseenter', () => {
+            gsap.to(span, { duration: 0.2, letterSpacing: "0.02em", color: "#D97A36", scale: 1.02 });
+        });
+        span.addEventListener('mouseleave', () => {
+            gsap.to(span, { duration: 0.3, letterSpacing: "0em", color: "#C8682A", scale: 1 });
+        });
+    });
+    
+    // subtle loading complete effect
+    window.addEventListener('load', () => {
+        document.body.style.opacity = '0';
+        gsap.to(document.body, { duration: 0.6, opacity: 1, ease: 'power1.out' });
+    });
+    
+    // Prevent default for demo social links
+    const socialAnchors = document.querySelectorAll('.social-links a');
+    socialAnchors.forEach(anchor => {
+        anchor.addEventListener('click', (e) => {
+            e.preventDefault();
+            console.log('Social placeholder — follow ALORA soon');
+        });
+    });
+</script>
+</body>
+</html>
